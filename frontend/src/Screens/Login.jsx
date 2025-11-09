@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { FiLogIn } from "react-icons/fi";
-import axios from "axios";
+// import axios from "axios";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import toast, { Toaster } from "react-hot-toast";
 import { setUserToken } from "../redux/actions";
@@ -149,8 +149,13 @@ const Login = () => {
   }, [type]);
 
   return (
-    <div className="min-h-screen bg-gradient-to-tr from-gray-100 via-white to-gray-100 flex items-center justify-center px-4">
-      <div className="w-full max-w-2xl lg:w-1/2 px-6 py-12">
+    <div>     
+      {/* <img className="w-[100%] h-[800px]" src="/assets/tatbody.jpg" alt="tatbody" /> */}
+      
+    <div classNam-screen bg-gradiente="min-h-to-tr from-gray-100 via-white to-gray-100 flex items-center justify-center px-4">
+      <img  className="w-[100%] h-[650px] absolute insert-0 object-cover z-[0]"  src="/assets/tatbodyimg.png" alt="" />
+     <div className="flex item-center justify-center">
+      <div className="relative z-[20] w-full max-w-2xl lg:w-1/2 px-6 py-12 items-center justify-center">
         <h1 className="text-4xl font-bold text-gray-800 text-center mb-6">
           {selected} Login
         </h1>
@@ -163,6 +168,8 @@ const Login = () => {
         />
       </div>
       <Toaster position="bottom-center" />
+      </div>
+    </div>
     </div>
   );
 };

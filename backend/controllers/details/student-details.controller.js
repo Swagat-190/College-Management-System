@@ -52,11 +52,11 @@ const getAllDetailsController = async (req, res) => {
 
 const registerStudentController = async (req, res) => {
   try {
-    const profile = req.file.filename;
+    const profile = req.file ? req.file.filename : null;
 
     const enrollmentNo = Math.floor(100000 + Math.random() * 900000);
     const email = `${enrollmentNo}@gmail.com`;
-
+    console.log("Generated Email: ", email);
     const user = await studentDetails.create({
       ...req.body,
       profile,
@@ -69,9 +69,7 @@ const registerStudentController = async (req, res) => {
       .findById(user._id)
       .select("-__v -password");
 
-    return ApiResponse.created(sanitizedUser, "Student Details Added!").send(
-      res
-    );
+    return ApiResponse.created(sanitizedUser, "Student Details Added!").send(res);
   } catch (error) {
     console.error("Add Details Error: ", error);
     return ApiResponse.internalServerError().send(res);
